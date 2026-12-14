@@ -96,3 +96,64 @@ export const getPlantById = async (req, res) => {
     });
   }
 };
+
+
+// UPDATE PLANT
+export const updatePlant = async (req, res) => {
+  try {
+    const plant = await Plant.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
+
+    if (!plant) {
+      return res.status(404).json({
+        success: false,
+        message: "Plant not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Plant updated successfully",
+      plant,
+    });
+  } catch (error) {
+    console.error("Update plant error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to update plant",
+    });
+  }
+};
+
+// DELETE PLANT
+export const deletePlant = async (req, res) => {
+  try {
+    const plant = await Plant.findByIdAndDelete(req.params.id);
+
+    if (!plant) {
+      return res.status(404).json({
+        success: false,
+        message: "Plant not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Plant deleted successfully",
+    });
+  } catch (error) {
+    console.error("Delete plant error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to delete plant",
+    });
+  }
+};

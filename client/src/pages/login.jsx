@@ -35,7 +35,6 @@ function Login() {
 
       window.dispatchEvent(new Event("authChange"));
 
-
       navigate("/");
     } catch (error) {
       setMessage(error.response?.data?.message || "Login failed");
@@ -97,6 +96,16 @@ function Login() {
           Don't have an account?{" "}
           <Link to="/register" className="font-semibold text-green-700">
             Register
+          </Link>
+        </p>
+
+        <p className="mt-4 text-center text-gray-600">
+          Are you an admin?{" "}
+          <Link
+            to="/admin/login"
+            className="font-semibold text-green-700 hover:text-green-900"
+          >
+            Admin Login
           </Link>
         </p>
       </div>

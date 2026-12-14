@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema(
@@ -15,13 +16,11 @@ const orderSchema = new mongoose.Schema(
           ref: "Plant",
           required: true,
         },
-
         quantity: {
           type: Number,
           required: true,
           min: 1,
         },
-
         price: {
           type: Number,
           required: true,
@@ -34,11 +33,67 @@ const orderSchema = new mongoose.Schema(
       required: true,
     },
 
+    // Customer Details
+    customerName: {
+      type: String,
+      default: "",
+    },
+
+    email: {
+      type: String,
+      default: "",
+    },
+
+    phone: {
+      type: String,
+      default: "",
+    },
+
+    // Delivery Address
     address: {
       type: String,
       required: true,
     },
 
+    city: {
+      type: String,
+      default: "",
+    },
+
+    state: {
+      type: String,
+      default: "",
+    },
+
+    pincode: {
+      type: String,
+      default: "",
+    },
+
+    // Payment Details
+    paymentMethod: {
+      type: String,
+      enum: ["Cash on Delivery", "Demo Online Payment"],
+      default: "Cash on Delivery",
+    },
+
+    paymentStatus: {
+      type: String,
+      enum: ["Pending", "Paid", "Failed", "Refunded"],
+      default: "Pending",
+    },
+
+    paymentTime: {
+      type: Date,
+      default: null,
+    },
+
+    transactionId: {
+      type: String,
+      default: "",
+    },
+
+    // Order Status
     status: {
       type: String,
       enum: [

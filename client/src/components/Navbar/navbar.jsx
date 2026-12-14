@@ -1,4 +1,3 @@
-
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 
@@ -7,7 +6,7 @@ function Navbar() {
   const location = useLocation();
 
   const [isLoggedIn, setIsLoggedIn] = useState(
-    Boolean(localStorage.getItem("token"))
+    Boolean(localStorage.getItem("token")),
   );
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -36,7 +35,6 @@ function Navbar() {
   return (
     <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#123524] text-white shadow-lg">
       <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between px-5 md:px-10">
-
         {/* Logo */}
         <Link
           to="/"
@@ -63,6 +61,12 @@ function Navbar() {
               {link.name}
             </Link>
           ))}
+          <Link
+            to="/admin/login"
+            className="text-sm font-medium text-white/85 transition hover:text-[#A8C3A0]"
+          >
+            Admin Login
+          </Link>
 
           {isLoggedIn ? (
             <button
@@ -109,6 +113,14 @@ function Navbar() {
                 {link.name}
               </Link>
             ))}
+
+            <Link
+              to="/admin/login"
+              onClick={() => setMenuOpen(false)}
+              className="rounded-lg px-4 py-3 text-white transition hover:bg-white/10 hover:text-[#A8C3A0]"
+            >
+              Admin Login
+            </Link>
 
             {isLoggedIn ? (
               <button

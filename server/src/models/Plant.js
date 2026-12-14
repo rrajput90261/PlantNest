@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 
 const plantSchema = new mongoose.Schema(
@@ -16,6 +17,7 @@ const plantSchema = new mongoose.Schema(
     price: {
       type: Number,
       required: true,
+      min: 0,
     },
 
     category: {
@@ -41,6 +43,11 @@ const plantSchema = new mongoose.Schema(
     stock: {
       type: Number,
       default: 0,
+      min: 0,
+      validate: {
+        validator: Number.isInteger,
+        message: "Stock must be a whole number",
+      },
     },
   },
   {

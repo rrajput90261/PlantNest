@@ -1,34 +1,34 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const slides = [
   {
+    name: "Snake Plant",
+    category: "Nature's Favourite",
+    description: "Perfect for modern homes",
     image:
-      "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=85",
-    eyebrow: "BRING NATURE CLOSER",
-    title: "Bring Nature",
-    subtitle: "Into Your Home.",
-    description:
-      "Discover beautiful plants that bring freshness, calmness and life into every corner of your home.",
+      "https://images.unsplash.com/photo-1593482892290-f54927ae2b69?auto=format&fit=crop&w=1000&q=90",
   },
   {
+    name: "Monstera Plant",
+    category: "Trending Indoor Plant",
+    description: "Bring tropical beauty home",
     image:
-      "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1200&q=85",
-    eyebrow: "YOUR PERSONAL GREEN SPACE",
-    title: "Grow Your",
-    subtitle: "Happy Place.",
-    description:
-      "Find plants that match your space, lifestyle and sunlight with our smart plant collection.",
+      "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=1000&q=90",
   },
   {
+    name: "Peace Lily",
+    category: "Elegant Green Collection",
+    description: "A beautiful touch of nature",
     image:
-      "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1200&q=85",
-    eyebrow: "LIVE GREEN, FEEL GOOD",
-    title: "Make Life",
-    subtitle: "More Natural.",
-    description:
-      "From easy-care indoor plants to beautiful leafy favourites, find your next green companion.",
+      "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?auto=format&fit=crop&w=1000&q=90",
+  },
+  {
+    name: "Aloe Vera",
+    category: "Easy Care Favourite",
+    description: "Simple, fresh and beautiful",
+    image:
+      "https://images.unsplash.com/photo-1509423350716-97f2360af3e4?auto=format&fit=crop&w=1000&q=90",
   },
 ];
 
@@ -36,132 +36,203 @@ function Hero() {
   const navigate = useNavigate();
   const [current, setCurrent] = useState(0);
 
+  const plant = slides[current];
+
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length);
-    }, 4500);
+    }, 5000);
 
     return () => clearInterval(timer);
   }, []);
 
-  const slide = slides[current];
+  const nextSlide = () => {
+    setCurrent((prev) => (prev + 1) % slides.length);
+  };
 
-  const scrollToFinder = () => {
+  const prevSlide = () => {
+    setCurrent((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
+  };
+
+  const findPlant = () => {
     document
       .getElementById("plant-finder")
       ?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#123524] text-white">
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full bg-[#3F7D4A]/20 blur-3xl" />
+    <section className="relative isolate min-h-[520px] overflow-hidden bg-[#123524] text-[#F5F7F0] lg:min-h-[570px]">
+      {/* ROOM BACKGROUND */}
+      <div
+        className="absolute inset-0 -z-30 bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2200&q=90')",
+        }}
+      />
 
-      <div className="relative mx-auto grid min-h-[650px] max-w-7xl items-center gap-10 px-6 py-12 md:min-h-[700px] md:grid-cols-2 md:px-12 lg:px-16">
-        {/* Left content */}
-        <div className="relative z-10 py-6">
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[4px] text-[#A8C3A0] sm:text-sm">
+      {/* GREEN OVERLAY - ORIGINAL COLORS */}
+      <div className="absolute inset-0 -z-20 bg-[#123524]/75" />
+
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#123524] via-[#123524]/95 to-[#123524]/45" />
+
+      {/* RIGHT SIDE LIGHT */}
+      <div className="absolute -right-20 top-10 -z-10 h-96 w-96 rounded-full bg-[#3F7D4A]/30 blur-[100px]" />
+
+      {/* CONTENT */}
+      <div className="mx-auto grid min-h-[520px] max-w-[1450px] items-center gap-5 px-6 py-10 sm:px-10 lg:min-h-[570px] lg:grid-cols-[1.05fr_0.95fr] lg:px-12">
+        {/* LEFT SIDE */}
+        <div className="relative z-20 max-w-[650px]">
+          <p className="mb-7 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[4px] text-[#A8C3A0]">
             <span className="h-px w-8 bg-[#A8C3A0]" />
-            {slide.eyebrow}
+            DISCOVER YOUR GREEN WORLD
           </p>
 
-          <h1
-            key={slide.title}
-            className="mt-7 font-serif text-5xl font-bold leading-[1.12] tracking-tight text-[#F5F7F0] sm:text-6xl lg:text-7xl"
-          >
-            {slide.title}
+          <h1 className="font-serif text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-[76px]">
+            Make Your
             <br />
-            <span className="italic font-normal text-[#A8C3A0]">
-              {slide.subtitle}
+            <span className="font-normal italic text-[#A8C3A0]">
+              Space Natural.
             </span>
           </h1>
 
-          <p className="mt-7 max-w-lg text-base leading-8 text-white/75 sm:text-lg">
-            {slide.description}
+          <p className="mt-7 max-w-lg text-sm leading-7 text-white/80 sm:text-base">
+            Add a refreshing natural touch to your favourite corner. Discover
+            beautiful plants for your home.
           </p>
 
-          {/* Buttons */}
-          <div className="mt-9 flex flex-wrap gap-4">
+          {/* BUTTONS */}
+          <div className="mt-8 flex flex-wrap gap-4">
             <button
               onClick={() => navigate("/plants")}
-              className="rounded-md bg-[#3F7D4A] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#4D8E58]"
+              className="rounded-lg bg-[#3F7D4A] px-7 py-3.5 text-sm font-bold shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#4D8E58]"
             >
               Explore Plants <span className="ml-2">↗</span>
             </button>
 
             <button
-              onClick={scrollToFinder}
-              className="rounded-md border border-[#A8C3A0]/60 px-7 py-3.5 text-sm font-semibold text-[#F5F7F0] transition duration-300 hover:border-[#A8C3A0] hover:bg-white/10"
+              onClick={findPlant}
+              className="rounded-lg border border-[#A8C3A0]/70 bg-white/5 px-7 py-3.5 text-sm font-semibold transition hover:bg-white/10"
             >
               Find My Plant
             </button>
           </div>
 
-          {/* Slider indicators */}
-          <div className="mt-12 flex items-center gap-3">
-            {slides.map((item, index) => (
-              <button
-                key={item.eyebrow}
-                onClick={() => setCurrent(index)}
-                aria-label={`Show slide ${index + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-500 ${
-                  current === index
-                    ? "w-10 bg-[#A8C3A0]"
-                    : "w-3 bg-white/30 hover:bg-white/60"
-                }`}
-              />
-            ))}
+          {/* SLIDER */}
+          <div className="mt-9 flex items-center gap-3">
+            <button
+              onClick={prevSlide}
+              aria-label="Previous slide"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-xl transition hover:bg-white/15"
+            >
+              ←
+            </button>
 
-            <span className="ml-2 text-xs tracking-widest text-white/50">
+            <div className="flex items-center gap-2">
+              {slides.map((item, index) => (
+                <button
+                  key={item.name}
+                  onClick={() => setCurrent(index)}
+                  aria-label={`Show ${item.name}`}
+                  className={`h-1.5 rounded-full transition-all duration-500 ${
+                    current === index ? "w-10 bg-[#A8C3A0]" : "w-3 bg-white/40"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={nextSlide}
+              aria-label="Next slide"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-xl transition hover:bg-white/15"
+            >
+              →
+            </button>
+
+            <span className="ml-1 text-xs tracking-widest text-white/70">
               0{current + 1} / 0{slides.length}
             </span>
           </div>
 
-          {/* Small trust details */}
-          <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/65">
+          {/* FEATURES */}
+          <div className="mt-9 flex flex-wrap gap-6 text-xs text-white/75 sm:text-sm">
             <span>✳ Easy Plant Care</span>
-            <span>✳ Find Your Perfect Plant</span>
+            <span>✳ Beautiful Green Spaces</span>
           </div>
         </div>
 
-        {/* Right image */}
-        <div className="relative mx-auto flex h-[390px] w-full max-w-[500px] items-center justify-center md:h-[540px]">
-          {/* Soft circular background */}
-          <div className="absolute h-[290px] w-[290px] rounded-full bg-[#A8C3A0]/15 md:h-[390px] md:w-[390px]" />
+        {/* RIGHT SIDE PLANT SHOWCASE */}
+        <div className="relative mx-auto h-[440px] w-full max-w-[570px] sm:h-[490px] lg:h-[530px]">
+          {/* OUTER 3D CIRCLE */}
+          <div className="absolute right-4 top-5 h-[320px] w-[320px] rounded-full border border-[#A8C3A0]/30 shadow-[0_0_60px_rgba(168,195,160,0.15)] sm:right-10 sm:h-[410px] sm:w-[410px]" />
 
-          {/* Outer circle */}
-          <div className="absolute h-[340px] w-[340px] rounded-full border border-[#A8C3A0]/25 sm:h-[370px] sm:w-[370px] md:h-[410px] md:w-[410px]"/>
+          {/* SOFT GLOW */}
+          <div className="absolute right-8 top-10 h-[300px] w-[300px] rounded-full bg-[#3F7D4A]/20 blur-[70px] sm:right-14 sm:h-[380px] sm:w-[380px]" />
 
-          {/* Plant image */}
-          <img
-            key={slide.image}
-            src={slide.image}
-            alt="Green houseplant from PlantNest"
-            onError={(e) => {
-              e.currentTarget.src =
-                "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=85";
-            }}
-           className="relative z-10 h-[320px] w-[320px] rounded-full object-cover shadow-2xl transition-all duration-700 sm:h-[350px] sm:w-[350px] md:h-[380px] md:w-[380px]"
-          />
+          {/* ROUND PLANT IMAGE */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="relative h-[300px] w-[300px] overflow-hidden rounded-full border-[8px] border-[#A8C3A0]/20 shadow-[0_25px_70px_rgba(0,0,0,0.55)] transition duration-700 hover:scale-105 sm:h-[380px] sm:w-[380px] lg:h-[410px] lg:w-[410px]">
+              <img
+                key={plant.image}
+                src={plant.image}
+                alt={plant.name}
+                onError={(e) => {
+                  e.currentTarget.src =
+                    "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1000&q=90";
+                }}
+                className="h-full w-full rounded-full object-cover object-center transition-transform duration-700 hover:scale-110"
+              />
 
-          {/* Floating badge */}
-          <div className="absolute bottom-3 left-1/2 z-20 w-max -translate-x-1/2 rounded-full border border-green-100/60 bg-[#F5F7F0] px-5 py-3 shadow-xl sm:bottom-7 sm:left-auto sm:right-0 sm:translate-x-0">
-            <p className="text-xs font-medium text-[#123524] sm:text-sm">
+              {/* IMAGE LIGHT OVERLAY */}
+              <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-[#123524]/20 via-transparent to-white/10" />
+            </div>
+          </div>
+
+          {/* PRODUCT CARD */}
+          <div className="absolute right-0 top-[25%] z-20 w-[205px] rounded-2xl border border-white/20 bg-[#123524]/90 p-4 shadow-2xl backdrop-blur-xl sm:right-1 sm:w-[225px]">
+            <p className="text-[11px] text-[#A8C3A0]">{plant.category}</p>
+
+            <h2 className="mt-2 text-lg font-bold text-white">{plant.name}</h2>
+
+            <p className="mt-1 text-xs text-white/70">{plant.description}</p>
+
+            <button
+              onClick={() => navigate("/plants")}
+              className="mt-4 flex w-full items-center justify-between rounded-lg bg-[#3F7D4A] px-3 py-3 text-xs font-bold transition hover:bg-[#4D8E58]"
+            >
+              Explore Plant <span className="text-lg">→</span>
+            </button>
+          </div>
+
+          {/* CUSTOMER REVIEW CARD */}
+          <div className="absolute bottom-5 left-0 z-20 w-[220px] rounded-2xl border border-white/20 bg-[#123524]/90 p-4 shadow-2xl backdrop-blur-xl sm:bottom-7 sm:w-[245px]">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#A8C3A0] text-lg">
+                🌱
+              </div>
+
+              <div>
+                <p className="text-xs font-bold text-white">
+                  PlantNest Customer
+                </p>
+
+                <p className="text-xs text-[#A8C3A0]">★★★★★</p>
+              </div>
+            </div>
+
+            <p className="mt-3 text-xs leading-5 text-white/80">
+              Green vibes, better mood! Bring nature into your home.
+            </p>
+          </div>
+
+          {/* HAPPINESS BADGE */}
+          <div className="absolute bottom-0 right-0 z-30 rounded-full bg-[#F5F7F0] px-5 py-3 shadow-xl">
+            <p className="text-xs font-semibold text-[#123524]">
               🌱 Plant your happiness
             </p>
-          </div>
-
-          {/* Small decorative label */}
-          <div className="absolute left-0 top-10 z-20 hidden rounded-full border border-white/15 bg-[#123524]/90 px-4 py-2 backdrop-blur-sm sm:block">
-            <p className="text-xs tracking-wide text-[#A8C3A0]">
-              A LITTLE MORE GREEN
-            </p>
-          </div>
+          </div> 
         </div>
       </div>
-
-      {/* Bottom border */}
-      <div className="h-px bg-gradient-to-r from-transparent via-[#A8C3A0]/40 to-transparent" />
     </section>
   );
 }

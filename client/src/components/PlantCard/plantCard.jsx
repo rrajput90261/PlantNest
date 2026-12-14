@@ -1,11 +1,18 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import api, {notifyCartUpdate,notifyWishlistUpdate,} from "../../api";
+import api, {
+  notifyCartUpdate,
+  notifyWishlistUpdate,
+} from "../../api";
 
 function PlantCard({ plant }) {
   const [liked, setLiked] = useState(false);
   const [adding, setAdding] = useState(false);
+
+  const stock = Number(plant.stock ?? 0);
+  const outOfStock = stock <= 0;
+  const lowStock = stock > 0 && stock <= 5;
 
   const addToWishlist = async () => {
     const token = localStorage.getItem("token");
@@ -25,12 +32,11 @@ function PlantCard({ plant }) {
       );
 
       setLiked(true);
-      window.dispatchEvent(new Event("wishlistUpdate"));
       notifyWishlistUpdate();
-
       alert(response.data.message || "Added to wishlist!");
     } catch (error) {
       const message = error.response?.data?.message;
+
       if (message?.toLowerCase().includes("already")) {
         setLiked(true);
         alert("This plant is already in your wishlist.");
@@ -48,11 +54,13 @@ function PlantCard({ plant }) {
       return;
     }
 
+    if (outOfStock) {
+      alert("This plant is currently out of stock.");
+      return;
+    }
+
     try {
       setAdding(true);
-      notifyCartUpdate();
-      window.dispatchEvent(new Event("cartUpdate"));
-
 
       const response = await api.post(
         "/users/cart",
@@ -62,6 +70,7 @@ function PlantCard({ plant }) {
         }
       );
 
+      notifyCartUpdate();
       alert(response.data.message || "Added to cart!");
     } catch (error) {
       alert(
@@ -101,6 +110,12 @@ function PlantCard({ plant }) {
         >
           <span className="text-xl">{liked ? "♥" : "♡"}</span>
         </button>
+
+        {outOfStock && (
+          <span className="absolute left-2 top-2 rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white">
+            Out of Stock
+          </span>
+        )}
       </div>
 
       <div className="p-3 sm:p-4">
@@ -115,19 +130,30 @@ function PlantCard({ plant }) {
         </p>
 
         <div className="mt-2 flex items-center justify-between gap-2">
-          <span className="font-bold text-green-800">₹{plant.price}</span>
-          <span className="text-xs text-amber-500">★★★★☆</span>
+          <span className="font-bold text-green-800">
+            ₹{plant.price}
+          </span>
+
+          <span className="text-xs text-amber-500">
+            ★★★★☆
+          </span>
         </div>
+
+        {lowStock && (
+          <p className="mt-2 text-xs font-semibold text-orange-600">
+            Only {stock} left in stock!
+          </p>
+        )}
 
         <button
           type="button"
           onClick={addToCart}
-          disabled={adding || plant.stock === 0}
-          className="mt-3 w-full rounded-full bg-green-800 px-3 py-2 text-xs font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+          disabled={adding || outOfStock}
+          className="mt-3 w-full rounded-full bg-green-800 px-3 py-2 text-xs font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400"
         >
           {adding
             ? "Adding..."
-            : plant.stock === 0
+            : outOfStock
               ? "Out of Stock"
               : "🛒 Add to Cart"}
         </button>
@@ -137,4 +163,3 @@ function PlantCard({ plant }) {
 }
 
 export default PlantCard;
-

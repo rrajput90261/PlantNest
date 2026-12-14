@@ -75,9 +75,20 @@ export const addToWishlist = async (req, res) => {
   }
 };
 
+
+
 export const addToCart = async (req, res) => {
   try {
     const { plantId, quantity = 1 } = req.body;
+    const requestedQuantity = Number(quantity);
+
+    // Validate input
+    if (!plantId || !Number.isInteger(requestedQuantity) || requestedQuantity < 1) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid plant and quantity",
+      });
+    }
 
     const user = await User.findById(req.user.userId);
 
@@ -97,16 +108,42 @@ export const addToCart = async (req, res) => {
       });
     }
 
+    const availableStock = Number(plant.stock ?? 0);
+
+    // Check stock availability
+    if (availableStock <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "This plant is currently out of stock",
+      });
+    }
+
     const existingItem = user.cart.find(
       (item) => item.plant.toString() === plantId
     );
 
+    const currentQuantity = existingItem
+      ? existingItem.quantity
+      : 0;
+
+    const totalQuantity = currentQuantity + requestedQuantity;
+
+    // Check requested quantity against available stock
+    if (totalQuantity > availableStock) {
+      return res.status(400).json({
+        success: false,
+        message: `Only ${availableStock} plants are available. You already have ${currentQuantity} in your cart.`,
+        availableStock,
+        currentQuantity,
+      });
+    }
+
     if (existingItem) {
-      existingItem.quantity += Number(quantity);
+      existingItem.quantity = totalQuantity;
     } else {
       user.cart.push({
         plant: plantId,
-        quantity: Number(quantity),
+        quantity: requestedQuantity,
       });
     }
 
@@ -114,7 +151,7 @@ export const addToCart = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: "Plant added to cart",
+      message: "Plant added to cart successfully",
       cart: user.cart,
     });
   } catch (error) {
@@ -126,6 +163,7 @@ export const addToCart = async (req, res) => {
     });
   }
 };
+
 
 export const getCart = async (req, res) => {
   try {
@@ -210,6 +248,102 @@ export const updateProfile = async (req, res) => {
     res.status(500).json({
       success: false,
       message: error.message,
+    });
+  }
+};
+
+export const updateCartQuantity = async (req, res) => {
+  try {
+    const { plantId } = req.params;
+    const { quantity } = req.body;
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      return res.status(400).json({
+        message: "Quantity must be at least 1",
+      });
+    }
+
+    const user = await User.findById(req.user.userId);
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const plant = await Plant.findById(plantId);
+
+    if (!plant) {
+      return res.status(404).json({ message: "Plant not found" });
+    }
+
+    if (quantity > plant.stock) {
+      return res.status(400).json({
+        message: `Only ${plant.stock} items available`,
+      });
+    }
+
+    const cartItem = user.cart.find(
+      (item) => item.plant.toString() === plantId
+    );
+
+    if (!cartItem) {
+      return res.status(404).json({
+        message: "Plant not found in cart",
+      });
+    }
+
+    cartItem.quantity = quantity;
+    await user.save();
+
+    res.status(200).json({
+      message: "Cart quantity updated",
+      cart: user.cart,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const removeFromCart = async (req, res) => {
+  try {
+    const { plantId } = req.params;
+
+    const user = await User.findById(req.user.userId);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    const existingItem = user.cart.find(
+      (item) => item.plant.toString() === plantId
+    );
+
+    if (!existingItem) {
+      return res.status(404).json({
+        success: false,
+        message: "Plant not found in cart",
+      });
+    }
+
+    user.cart = user.cart.filter(
+      (item) => item.plant.toString() !== plantId
+    );
+
+    await user.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Plant removed from cart successfully",
+      cart: user.cart,
+    });
+  } catch (error) {
+    console.error("Remove cart error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Server error",
     });
   }
 };
